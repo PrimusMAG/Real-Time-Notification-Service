@@ -1,0 +1,90 @@
+# =========================
+# Secrets & Env
+# =========================
+.env
+.env.*
+!.env.example
+
+# API keys / credentials / certs
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# =========================
+# Go build/test artifacts
+# =========================
+bin/
+build/
+dist/
+out/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+coverage.*
+*.coverprofile
+cover.out
+
+# Go local caches
+.gocache/
+.gomodcache/
+
+# Optional vendor ignore (uncomment if you do not commit vendor)
+# vendor/
+
+# =========================
+# Logs & runtime dumps
+# =========================
+*.log
+logs/
+*.pid
+*.seed
+*.stackdump
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Temp / local scratch files
+# =========================
+tmp/
+tmp_*
+*.tmp
+*.temp
+
+# =========================
+# IDE / Editor files
+# =========================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Docker / local overrides
+# =========================
+docker-compose.override.yml
+
+# =========================
+# Security scan outputs
+# =========================
+gitleaks-report*.json
+gosec-report*.json
+

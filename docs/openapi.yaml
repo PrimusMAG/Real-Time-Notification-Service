@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Standalone Notification Service
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/notifications/publish:
+    post:
+      summary: Publish notification
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, channel, title, body]
+              properties:
+                message_id: { type: string, format: uuid }
+                user_id: { type: string }
+                channel: { type: string }
+                title: { type: string }
+                body: { type: string }
+      responses:
+        "202": { description: Accepted }
+  /api/v1/notifications/history:
+    get:
+      summary: Get history by user
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: user_id
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+  /api/v1/webhooks/register:
+    post:
+      summary: Register webhook
+      security:
+        - bearerAuth: []
+      responses:
+        "201": { description: Created }
+  /api/v1/webhooks/{id}:
+    delete:
+      summary: Unregister webhook
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: OK }
+  /api/v1/webhooks/inbound:
+    post:
+      summary: Inbound webhook publish (HMAC + idempotency)
+      parameters:
+        - in: header
+          name: X-Idempotency-Key
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Signature
+          required: true
+          schema: { type: string }
+      responses:
+        "202": { description: Accepted }
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200": { description: OK }
+  /metrics:
+    get:
+      summary: Prometheus metrics
+      responses:
+        "200": { description: OK }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
